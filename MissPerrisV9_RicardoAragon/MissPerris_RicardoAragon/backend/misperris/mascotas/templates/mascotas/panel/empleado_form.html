@@ -1,0 +1,65 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}{{ accion }} Empleado - Panel Admin{% endblock %}
+{% block page_title %}{{ accion }} Empleado{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="post" class="admin-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.run.id_for_label }}">RUN:</label>
+            {{ form.run }}
+            {% if form.run.errors %}
+                <div class="error-message">{{ form.run.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.nombre_empleado.id_for_label }}">Nombre:</label>
+            {{ form.nombre_empleado }}
+            {% if form.nombre_empleado.errors %}
+                <div class="error-message">{{ form.nombre_empleado.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.apellido_empledo.id_for_label }}">Apellido:</label>
+            {{ form.apellido_empledo }}
+            {% if form.apellido_empledo.errors %}
+                <div class="error-message">{{ form.apellido_empledo.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.correo.id_for_label }}">Correo:</label>
+            {{ form.correo }}
+            {% if form.correo.errors %}
+                <div class="error-message">{{ form.correo.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.telefono.id_for_label }}">Teléfono:</label>
+            {{ form.telefono }}
+            {% if form.telefono.errors %}
+                <div class="error-message">{{ form.telefono.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.ocupacion.id_for_label }}">Ocupación:</label>
+            {{ form.ocupacion }}
+            {% if form.ocupacion.errors %}
+                <div class="error-message">{{ form.ocupacion.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'mascotas:empleados_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

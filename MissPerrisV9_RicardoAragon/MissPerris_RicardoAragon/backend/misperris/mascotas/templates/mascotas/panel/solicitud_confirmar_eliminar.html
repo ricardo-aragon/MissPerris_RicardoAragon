@@ -1,0 +1,48 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Eliminar Solicitud - Panel Admin{% endblock %}
+{% block page_title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="confirm-delete">
+    <div class="warning-icon">⚠️</div>
+    <h2>¿Estás seguro que deseas eliminar esta solicitud?</h2>
+    <div class="delete-info">
+        <p><strong>ID Solicitud:</strong> #{{ solicitud.id }}</p>
+        <p><strong>Fecha:</strong> {{ solicitud.fecha|date:"d/m/Y H:i" }}</p>
+        <p><strong>Cliente:</strong> {{ solicitud.name_cliente.nombre_cleinte }} {{ solicitud.name_cliente.apellido }}</p>
+        <p><strong>RUN Cliente:</strong> {{ solicitud.name_cliente.run }}</p>
+        <p><strong>Mascota:</strong> {{ solicitud.nombre_mascota.nombre }}</p>
+        <p><strong>Detalle:</strong></p>
+        <div class="detalle-box">
+            {{ solicitud.detalle }}
+        </div>
+    </div>
+    <p class="warning-text">Esta acción no se puede deshacer. La solicitud será eliminada permanentemente.</p>
+    
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'mascotas:solicitudes_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.detalle-box {
+    background: #F9FAFB;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    text-align: left;
+    line-height: 1.6;
+    max-height: 150px;
+    overflow-y: auto;
+}
+</style>
+{% endblock %}

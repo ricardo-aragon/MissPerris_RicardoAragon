@@ -1,0 +1,229 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}Formulario - Mis Perris{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4 text-primary">Formulario de Adopción</h1>
+            <p class="text-center text-muted mb-4">¿Te interesa adoptar una mascota? ¡Contáctanos!</p>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <h4 class="text-primary mb-3">
+                            <i class="fas fa-user"></i> Tus Datos
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_nombre_cleinte" class="form-label">Nombre *</label>
+                                {{ form.nombre_cleinte }}
+                                {% if form.nombre_cleinte.errors %}
+                                    <div class="text-danger small">{{ form.nombre_cleinte.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="id_apellido" class="form-label">Apellido *</label>
+                                {{ form.apellido }}
+                                {% if form.apellido.errors %}
+                                    <div class="text-danger small">{{ form.apellido.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_correo" class="form-label">Email *</label>
+                                {{ form.correo }}
+                                {% if form.correo.errors %}
+                                    <div class="text-danger small">{{ form.correo.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="id_telefono" class="form-label">Teléfono *</label>
+                                {{ form.telefono }}
+                                {% if form.telefono.errors %}
+                                    <div class="text-danger small">{{ form.telefono.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_run" class="form-label">RUT *</label>
+                            {{ form.run }}
+                            {% if form.run.errors %}
+                                <div class="text-danger small">{{ form.run.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <h4 class="text-primary mb-3">
+                            <i class="fas fa-paw"></i> Información de Adopción
+                        </h4>
+                        
+                        <div class="mb-3">
+                            <label for="id_nombre_mascota" class="form-label">Mascota de interés *</label>
+                            {{ form.nombre_mascota }}
+                            {% if form.nombre_mascota.errors %}
+                                <div class="text-danger small">{{ form.nombre_mascota.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_detalle" class="form-label">Mensaje *</label>
+                            {{ form.detalle }}
+                            <small class="form-text text-muted">
+                                Cuéntanos por qué quieres adoptar a esta mascota y sobre tu estilo de vida
+                            </small>
+                            {% if form.detalle.errors %}
+                                <div class="text-danger small">{{ form.detalle.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="sugerencias-section">
+                            <h4 class="text-success mb-3">
+                                <i class="fas fa-comment-dots"></i> ¿Deseas enviarnos una sugerencia? 
+                                <small class="text-muted">(Opcional)</small>
+                            </h4>
+                            <p class="text-muted small mb-3">
+                                Aprovecha este espacio para compartir tus ideas, comentarios o felicitaciones sobre nuestro servicio
+                            </p>
+                            
+                            <div class="mb-3">
+                                <label for="sugerencia_tipo" class="form-label">Tipo de sugerencia</label>
+                                {{ form.sugerencia_tipo }}
+                                {% if form.sugerencia_tipo.errors %}
+                                    <div class="text-danger small">{{ form.sugerencia_tipo.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div id="sugerenciaFields" style="display: none;">
+                                <div class="mb-3">
+                                    <label for="sugerencia_asunto" class="form-label">Asunto de la sugerencia</label>
+                                    {{ form.sugerencia_asunto }}
+                                    {% if form.sugerencia_asunto.errors %}
+                                        <div class="text-danger small">{{ form.sugerencia_asunto.errors }}</div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="sugerencia_mensaje" class="form-label">Detalle de la sugerencia</label>
+                                    {{ form.sugerencia_mensaje }}
+                                    {% if form.sugerencia_mensaje.errors %}
+                                        <div class="text-danger small">{{ form.sugerencia_mensaje.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="acepto" required>
+                            <label class="form-check-label" for="acepto">
+                                Acepto los términos y condiciones de adopción responsable *
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-paper-plane"></i> Enviar Solicitud de Adopción
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    * Campos obligatorios | Los campos de sugerencias son opcionales
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .sugerencias-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #28a745;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 15px;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #5568d3 0%, #6a4091 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    hr {
+        border-top: 2px solid #e9ecef;
+    }
+</style>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const sugerenciaTipo = document.getElementById('sugerencia_tipo');
+        const sugerenciaFields = document.getElementById('sugerenciaFields');
+        const asuntoField = document.getElementById('sugerencia_asunto');
+        const mensajeField = document.getElementById('sugerencia_mensaje');
+        
+
+        if (!sugerenciaTipo || !sugerenciaFields || !asuntoField || !mensajeField) {
+            console.error('No se encontraron todos los elementos necesarios');
+            return;
+        }
+        
+        sugerenciaTipo.addEventListener('change', function() {
+            if (this.value === '') {
+                sugerenciaFields.style.display = 'none';
+                asuntoField.value = '';
+                mensajeField.value = '';
+            } else {
+                sugerenciaFields.style.display = 'block';
+            }
+        });
+        
+        if (sugerenciaTipo.value !== '') {
+            sugerenciaFields.style.display = 'block';
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Mascotas - Panel Admin{% endblock %}
+{% block page_title %}Gestión de Mascotas{% endblock %}
+
+{% block content %}
+<div class="content-actions">
+    <a href="{% url 'mascotas:mascota_crear' %}" class="btn btn-primary">
+        <span>➕</span> Nueva Mascota
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Raza</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mascota in mascotas %}
+            <tr>
+                <td>{{ mascota.id }}</td>
+                <td>
+                    {% if mascota.foto %}
+                    <img src="{{ mascota.foto.url }}" alt="{{ mascota.nombre }}" class="table-img">
+                    {% else %}
+                    <div class="no-image">Sin foto</div>
+                    {% endif %}
+                </td>
+                <td>{{ mascota.nombre }}</td>
+                <td>{{ mascota.raza }}</td>
+                <td>{{ mascota.descripcion|truncatewords:10 }}</td>
+                <td class="actions-cell">
+                    <a href="{% url 'mascotas:mascota_editar' mascota.pk %}" class="btn-action btn-edit" title="Editar">✏️</a>
+                    <a href="{% url 'mascotas:mascota_eliminar' mascota.pk %}" class="btn-action btn-delete" title="Eliminar">🗑️</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="empty-state">No hay mascotas registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

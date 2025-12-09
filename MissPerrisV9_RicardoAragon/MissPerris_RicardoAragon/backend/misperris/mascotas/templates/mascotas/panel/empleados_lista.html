@@ -1,0 +1,50 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Empleados - Panel Admin{% endblock %}
+{% block page_title %}Gestión de Empleados{% endblock %}
+
+{% block content %}
+<div class="content-actions">
+    <a href="{% url 'mascotas:empleado_crear' %}" class="btn btn-primary">
+        <span>➕</span> Nuevo Empleado
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>RUN</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Ocupación</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for empleado in empleados %}
+            <tr>
+                <td>{{ empleado.id }}</td>
+                <td>{{ empleado.run }}</td>
+                <td>{{ empleado.nombre_empleado }}</td>
+                <td>{{ empleado.apellido_empledo }}</td>
+                <td>{{ empleado.correo }}</td>
+                <td>{{ empleado.telefono }}</td>
+                <td>{{ empleado.ocupacion }}</td>
+                <td class="actions-cell">
+                    <a href="{% url 'mascotas:empleado_editar' empleado.pk %}" class="btn-action btn-edit" title="Editar">✏️</a>
+                    <a href="{% url 'mascotas:empleado_eliminar' empleado.pk %}" class="btn-action btn-delete" title="Eliminar">🗑️</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="empty-state">No hay empleados registrados</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

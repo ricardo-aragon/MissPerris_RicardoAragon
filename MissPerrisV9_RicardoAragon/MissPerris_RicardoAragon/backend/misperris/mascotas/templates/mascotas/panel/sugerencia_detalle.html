@@ -1,0 +1,247 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Sugerencia #{{ sugerencia.id }} - Panel Admin{% endblock %}
+{% block page_title %}Sugerencia #{{ sugerencia.id }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'mascotas:sugerencias_lista' %}" class="btn btn-secondary">
+        ← Volver a la lista
+    </a>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+    <div>
+
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 8px 8px 0 0; margin: -20px -20px 20px -20px;">
+                <h2 style="margin: 0; font-size: 20px;">
+                    {% if sugerencia.tipo == 'MEJORA' %}💡
+                    {% elif sugerencia.tipo == 'QUEJA' %}😞
+                    {% elif sugerencia.tipo == 'FELICITACION' %}🎉
+                    {% else %}💬{% endif %}
+                    {{ sugerencia.asunto }}
+                </h2>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <strong>Tipo:</strong>
+                {% if sugerencia.tipo == 'MEJORA' %}
+                    <span class="badge" style="background: #3498db;">💡 {{ sugerencia.tipo_display }}</span>
+                {% elif sugerencia.tipo == 'QUEJA' %}
+                    <span class="badge" style="background: #e74c3c;">😞 {{ sugerencia.tipo_display }}</span>
+                {% elif sugerencia.tipo == 'FELICITACION' %}
+                    <span class="badge" style="background: #2ecc71;">🎉 {{ sugerencia.tipo_display }}</span>
+                {% else %}
+                    <span class="badge" style="background: #95a5a6;">💬 {{ sugerencia.tipo_display }}</span>
+                {% endif %}
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <strong>Estado actual:</strong>
+                {% if sugerencia.estado == 'PENDIENTE' %}
+                    <span class="badge" style="background: #f39c12;">⏳ {{ sugerencia.estado_display }}</span>
+                {% elif sugerencia.estado == 'EN_REVISION' %}
+                    <span class="badge" style="background: #3498db;">👁️ {{ sugerencia.estado_display }}</span>
+                {% elif sugerencia.estado == 'RESUELTA' %}
+                    <span class="badge" style="background: #2ecc71;">✅ {{ sugerencia.estado_display }}</span>
+                {% else %}
+                    <span class="badge" style="background: #95a5a6;">❌ {{ sugerencia.estado_display }}</span>
+                {% endif %}
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <strong>Mensaje:</strong>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 10px; line-height: 1.6;">
+                    {{ sugerencia.mensaje|linebreaks }}
+                </div>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <strong>Fecha de envío:</strong> {{ sugerencia.fecha_creacion|slice:":19"|default:"N/A" }}
+            </div>
+
+            {% if sugerencia.respuesta_admin %}
+            <div style="background: #d4edda; border-left: 4px solid #28a745; padding: 15px; border-radius: 4px; margin-top: 20px;">
+                <h4 style="margin-top: 0; color: #155724;">✉️ Respuesta del administrador</h4>
+                <p style="margin: 10px 0;">{{ sugerencia.respuesta_admin|linebreaks }}</p>
+                <small style="color: #155724;">
+                    Respondido el: {{ sugerencia.fecha_respuesta|slice:":19"|default:"N/A" }}
+                </small>
+            </div>
+            {% endif %}
+        </div>
+
+
+        {% if not sugerencia.respuesta_admin or sugerencia.estado != 'RESUELTA' %}
+        <div class="card">
+            <div class="card-header" style="background: #2ecc71; color: white; padding: 15px; border-radius: 8px 8px 0 0; margin: -20px -20px 20px -20px;">
+                <h3 style="margin: 0; font-size: 18px;">✉️ Responder Sugerencia</h3>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">Tu respuesta *</label>
+                    <textarea 
+                        name="respuesta_admin" 
+                        class="form-input" 
+                        rows="6" 
+                        required
+                        placeholder="Escribe aquí tu respuesta al usuario..."
+                        style="width: 100%; resize: vertical;"
+                    >{{ sugerencia.respuesta_admin|default:'' }}</textarea>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">Cambiar estado a *</label>
+                    <select name="estado" class="form-input" required style="width: 100%;">
+                        <option value="EN_REVISION" {% if sugerencia.estado == 'EN_REVISION' %}selected{% endif %}>
+                            👁️ En Revisión
+                        </option>
+                        <option value="RESUELTA" {% if sugerencia.estado == 'RESUELTA' %}selected{% endif %}>
+                            ✅ Resuelta
+                        </option>
+                        <option value="RECHAZADA" {% if sugerencia.estado == 'RECHAZADA' %}selected{% endif %}>
+                            ❌ Rechazada
+                        </option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    📤 Enviar Respuesta
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+
+    <div>
+        <div class="card" style="margin-bottom: 20px;">
+            <h3 style="margin-top: 0; color: #667eea;">👤 Información del Contacto</h3>
+            <div style="margin-bottom: 12px;">
+                <strong>Nombre:</strong><br>
+                {{ sugerencia.nombre_contacto }}
+            </div>
+            <div style="margin-bottom: 12px;">
+                <strong>Email:</strong><br>
+                <a href="mailto:{{ sugerencia.email_contacto }}" style="color: #667eea;">
+                    {{ sugerencia.email_contacto }}
+                </a>
+            </div>
+            {% if sugerencia.telefono_contacto %}
+            <div style="margin-bottom: 12px;">
+                <strong>Teléfono:</strong><br>
+                <a href="tel:{{ sugerencia.telefono_contacto }}" style="color: #667eea;">
+                    {{ sugerencia.telefono_contacto }}
+                </a>
+            </div>
+            {% endif %}
+            {% if sugerencia.usuario_detalle %}
+            <div style="margin-bottom: 12px;">
+                <strong>Usuario vinculado:</strong><br>
+                <span class="badge" style="background: #667eea;">
+                    {{ sugerencia.usuario_detalle.nombre_usuario }}
+                </span><br>
+                <small style="color: #666;">RUN: {{ sugerencia.usuario_detalle.run_usuario }}</small>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+            <h3 style="margin-top: 0; color: #95a5a6;">ℹ️ Metadatos</h3>
+            {% if sugerencia.ip_address %}
+            <div style="margin-bottom: 12px;">
+                <small style="color: #666;">IP:</small><br>
+                <code style="background: #f8f9fa; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                    {{ sugerencia.ip_address }}
+                </code>
+            </div>
+            {% endif %}
+            <div style="margin-bottom: 12px;">
+                <small style="color: #666;">Última actualización:</small><br>
+                <small>{{ sugerencia.fecha_actualizacion|slice:":19"|default:"N/A" }}</small>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top: 0; color: #f39c12;">⚡ Acciones Rápidas</h3>
+            <form method="post" action="{% url 'mascotas:sugerencia_cambiar_estado' sugerencia.id %}" style="margin-bottom: 10px;">
+                {% csrf_token %}
+                <input type="hidden" name="estado" value="EN_REVISION">
+                <button type="submit" class="btn" style="width: 100%; background: #3498db; color: white;"
+                        {% if sugerencia.estado == 'EN_REVISION' %}disabled style="opacity: 0.5;"{% endif %}>
+                    👁️ Marcar En Revisión
+                </button>
+            </form>
+            <form method="post" action="{% url 'mascotas:sugerencia_cambiar_estado' sugerencia.id %}" style="margin-bottom: 10px;">
+                {% csrf_token %}
+                <input type="hidden" name="estado" value="RESUELTA">
+                <button type="submit" class="btn" style="width: 100%; background: #2ecc71; color: white;"
+                        {% if sugerencia.estado == 'RESUELTA' %}disabled style="opacity: 0.5;"{% endif %}>
+                    ✅ Marcar Resuelta
+                </button>
+            </form>
+            <a href="{% url 'mascotas:sugerencia_eliminar' sugerencia.id %}" 
+               class="btn btn-danger" style="width: 100%; display: block; text-align: center;">
+                🗑️ Eliminar
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .form-input {
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+        font-family: inherit;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: opacity 0.2s;
+    }
+    
+    .btn:hover:not([disabled]) {
+        opacity: 0.9;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+    
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: white;
+    }
+</style>
+{% endblock %}

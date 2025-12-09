@@ -1,0 +1,119 @@
+
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Eliminar Sugerencia - Panel Admin{% endblock %}
+{% block page_title %}Eliminar Sugerencia{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-header" style="background: #e74c3c; color: white; padding: 15px; border-radius: 8px 8px 0 0; margin: -20px -20px 20px -20px;">
+            <h2 style="margin: 0; font-size: 20px;">⚠️ Confirmar Eliminación</h2>
+        </div>
+
+        <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+            <strong style="color: #856404;">
+                ⚠️ ¿Estás seguro de que deseas eliminar esta sugerencia?
+            </strong>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <strong>Asunto:</strong><br>
+            <p style="margin: 5px 0; color: #333;">{{ sugerencia.asunto }}</p>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <strong>De:</strong><br>
+            <p style="margin: 5px 0; color: #333;">
+                {{ sugerencia.nombre_contacto }} 
+                (<a href="mailto:{{ sugerencia.email_contacto }}" style="color: #667eea;">{{ sugerencia.email_contacto }}</a>)
+            </p>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <strong>Tipo:</strong>
+            {% if sugerencia.tipo == 'MEJORA' %}
+                <span class="badge" style="background: #3498db;">💡 {{ sugerencia.tipo_display }}</span>
+            {% elif sugerencia.tipo == 'QUEJA' %}
+                <span class="badge" style="background: #e74c3c;">😞 {{ sugerencia.tipo_display }}</span>
+            {% elif sugerencia.tipo == 'FELICITACION' %}
+                <span class="badge" style="background: #2ecc71;">🎉 {{ sugerencia.tipo_display }}</span>
+            {% else %}
+                <span class="badge" style="background: #95a5a6;">💬 {{ sugerencia.tipo_display }}</span>
+            {% endif %}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <strong>Estado:</strong>
+            {% if sugerencia.estado == 'PENDIENTE' %}
+                <span class="badge" style="background: #f39c12;">⏳ {{ sugerencia.estado_display }}</span>
+            {% elif sugerencia.estado == 'EN_REVISION' %}
+                <span class="badge" style="background: #3498db;">👁️ {{ sugerencia.estado_display }}</span>
+            {% elif sugerencia.estado == 'RESUELTA' %}
+                <span class="badge" style="background: #2ecc71;">✅ {{ sugerencia.estado_display }}</span>
+            {% else %}
+                <span class="badge" style="background: #95a5a6;">❌ {{ sugerencia.estado_display }}</span>
+            {% endif %}
+        </div>
+
+        <div style="background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; border-radius: 4px; margin-bottom: 25px;">
+            <p style="margin: 0; color: #721c24;">
+                ⚠️ <strong>Esta acción no se puede deshacer.</strong>
+            </p>
+        </div>
+
+        <form method="post" style="display: flex; gap: 10px;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" style="flex: 1;">
+                🗑️ Sí, eliminar
+            </button>
+            <a href="{% url 'mascotas:sugerencias_lista' %}" class="btn btn-secondary" style="flex: 1; text-align: center;">
+                ✖️ Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+
+<style>
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: opacity 0.2s;
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+    }
+    
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+    
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: white;
+    }
+</style>
+{% endblock %}

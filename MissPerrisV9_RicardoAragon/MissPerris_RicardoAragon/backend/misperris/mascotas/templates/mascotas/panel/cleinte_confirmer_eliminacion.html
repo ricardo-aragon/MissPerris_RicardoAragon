@@ -1,0 +1,25 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Eliminar Cliente - Panel Admin{% endblock %}
+{% block page_title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="confirm-delete">
+    <div class="warning-icon">⚠️</div>
+    <h2>¿Estás seguro que deseas eliminar este cliente?</h2>
+    <div class="delete-info">
+        <p><strong>RUN:</strong> {{ cliente.run }}</p>
+        <p><strong>Nombre:</strong> {{ cliente.nombre_cleinte }} {{ cliente.apellido }}</p>
+        <p><strong>Correo:</strong> {{ cliente.correo }}</p>
+    </div>
+    <p class="warning-text">Esta acción no se puede deshacer y eliminará todas las solicitudes asociadas.</p>
+    
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'mascotas:clientes_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

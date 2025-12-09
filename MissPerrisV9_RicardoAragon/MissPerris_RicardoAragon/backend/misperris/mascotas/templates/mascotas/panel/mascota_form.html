@@ -1,0 +1,49 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}{{ accion }} Mascota - Panel Admin{% endblock %}
+{% block page_title %}{{ accion }} Mascota{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="post" enctype="multipart/form-data" class="admin-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.nombre.id_for_label }}">Nombre:</label>
+            {{ form.nombre }}
+            {% if form.nombre.errors %}
+                <div class="error-message">{{ form.nombre.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.raza.id_for_label }}">Raza:</label>
+            {{ form.raza }}
+            {% if form.raza.errors %}
+                <div class="error-message">{{ form.raza.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.descripcion.id_for_label }}">Descripción:</label>
+            {{ form.descripcion }}
+            {% if form.descripcion.errors %}
+                <div class="error-message">{{ form.descripcion.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.foto.id_for_label }}">Foto:</label>
+            {{ form.foto }}
+            {% if form.foto.errors %}
+                <div class="error-message">{{ form.foto.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'mascotas:mascotas_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

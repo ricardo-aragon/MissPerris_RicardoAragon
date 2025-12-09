@@ -1,0 +1,237 @@
+
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Sugerencias - Panel Admin{% endblock %}
+{% block page_title %}Gestión de Sugerencias{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid" style="margin-bottom: 30px;">
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+            <h3>{{ stats.total }}</h3>
+            <p>Total</p>
+        </div>
+    </div>
+
+    <div class="stat-card" style="background: linear-gradient(135deg, #ffd93d 0%, #ffb347 100%);">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+            <h3>{{ stats.pendientes }}</h3>
+            <p>Pendientes</p>
+        </div>
+    </div>
+
+    <div class="stat-card" style="background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);">
+        <div class="stat-icon">👁️</div>
+        <div class="stat-info">
+            <h3>{{ stats.en_revision }}</h3>
+            <p>En Revisión</p>
+        </div>
+    </div>
+
+    <div class="stat-card" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <h3>{{ stats.resueltas }}</h3>
+            <p>Resueltas</p>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+    <h3 style="margin-bottom: 15px;">🔍 Filtros</h3>
+    <form method="get" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Estado</label>
+            <select name="estado" class="form-input" style="width: 100%;">
+                <option value="">Todos</option>
+                <option value="PENDIENTE" {% if filtro_estado == 'PENDIENTE' %}selected{% endif %}>Pendiente</option>
+                <option value="EN_REVISION" {% if filtro_estado == 'EN_REVISION' %}selected{% endif %}>En Revisión</option>
+                <option value="RESUELTA" {% if filtro_estado == 'RESUELTA' %}selected{% endif %}>Resuelta</option>
+                <option value="RECHAZADA" {% if filtro_estado == 'RECHAZADA' %}selected{% endif %}>Rechazada</option>
+            </select>
+        </div>
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Tipo</label>
+            <select name="tipo" class="form-input" style="width: 100%;">
+                <option value="">Todos</option>
+                <option value="MEJORA" {% if filtro_tipo == 'MEJORA' %}selected{% endif %}>💡 Mejora</option>
+                <option value="QUEJA" {% if filtro_tipo == 'QUEJA' %}selected{% endif %}>😞 Queja</option>
+                <option value="FELICITACION" {% if filtro_tipo == 'FELICITACION' %}selected{% endif %}>🎉 Felicitación</option>
+                <option value="GENERAL" {% if filtro_tipo == 'GENERAL' %}selected{% endif %}>💬 General</option>
+            </select>
+        </div>
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Buscar</label>
+            <input type="text" name="buscar" class="form-input" placeholder="Nombre, email, asunto..." value="{{ buscar }}" style="width: 100%;">
+        </div>
+        <div style="display: flex; align-items: flex-end;">
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;">
+                🔍 Filtrar
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Contacto</th>
+                    <th>Tipo</th>
+                    <th>Asunto</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sugerencia in sugerencias %}
+                <tr>
+                    <td><strong>#{{ sugerencia.id }}</strong></td>
+                    <td style="white-space: nowrap;">
+                        {{ sugerencia.fecha_creacion|slice:":10" }}<br>
+                        <small style="color: #666;">{{ sugerencia.fecha_creacion|slice:"11:16" }}</small>
+                    </td>
+                    <td>
+                        <strong>{{ sugerencia.nombre_contacto }}</strong><br>
+                        <small style="color: #666;">{{ sugerencia.email_contacto }}</small>
+                    </td>
+                    <td>
+                        {% if sugerencia.tipo == 'MEJORA' %}
+                            <span class="badge" style="background: #3498db;">💡 Mejora</span>
+                        {% elif sugerencia.tipo == 'QUEJA' %}
+                            <span class="badge" style="background: #e74c3c;">😞 Queja</span>
+                        {% elif sugerencia.tipo == 'FELICITACION' %}
+                            <span class="badge" style="background: #2ecc71;">🎉 Felicitación</span>
+                        {% else %}
+                            <span class="badge" style="background: #95a5a6;">💬 General</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            {{ sugerencia.asunto }}
+                        </div>
+                    </td>
+                    <td>
+                        {% if sugerencia.estado == 'PENDIENTE' %}
+                            <span class="badge" style="background: #f39c12;">⏳ Pendiente</span>
+                        {% elif sugerencia.estado == 'EN_REVISION' %}
+                            <span class="badge" style="background: #3498db;">👁️ En Revisión</span>
+                        {% elif sugerencia.estado == 'RESUELTA' %}
+                            <span class="badge" style="background: #2ecc71;">✅ Resuelta</span>
+                        {% else %}
+                            <span class="badge" style="background: #95a5a6;">❌ Rechazada</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'mascotas:sugerencia_detalle' sugerencia.id %}" 
+                               class="btn btn-sm btn-primary" title="Ver detalle">
+                                👁️
+                            </a>
+                            <a href="{% url 'mascotas:sugerencia_eliminar' sugerencia.id %}" 
+                               class="btn btn-sm btn-danger" title="Eliminar">
+                                🗑️
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 50px; color: #999;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📭</div>
+                        <p>No hay sugerencias para mostrar</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .form-input {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: white;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .data-table thead th {
+        background: #f8f9fa;
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 2px solid #dee2e6;
+    }
+    
+    .data-table tbody td {
+        padding: 12px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .data-table tbody tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+    }
+</style>
+{% endblock %}

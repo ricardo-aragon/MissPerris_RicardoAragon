@@ -1,0 +1,101 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}{{ accion }} Solicitud - Panel Admin{% endblock %}
+{% block page_title %}{{ accion }} Solicitud{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="post" class="admin-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.name_cliente.id_for_label }}">Cliente:</label>
+            {{ form.name_cliente }}
+            {% if form.name_cliente.errors %}
+                <div class="error-message">{{ form.name_cliente.errors }}</div>
+            {% endif %}
+            <small style="color: var(--text-secondary); font-size: 13px; margin-top: 5px; display: block;">
+                Selecciona el cliente que realiza la solicitud
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.nombre_mascota.id_for_label }}">Mascota:</label>
+            {{ form.nombre_mascota }}
+            {% if form.nombre_mascota.errors %}
+                <div class="error-message">{{ form.nombre_mascota.errors }}</div>
+            {% endif %}
+            <small style="color: var(--text-secondary); font-size: 13px; margin-top: 5px; display: block;">
+                Selecciona la mascota que se desea adoptar
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.detalle.id_for_label }}">Detalle de la solicitud:</label>
+            {{ form.detalle }}
+            {% if form.detalle.errors %}
+                <div class="error-message">{{ form.detalle.errors }}</div>
+            {% endif %}
+            <small style="color: var(--text-secondary); font-size: 13px; margin-top: 5px; display: block;">
+                Describe el motivo y detalles de la solicitud de adopción
+            </small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'mascotas:solicitudes_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<div class="form-help">
+    <h3>💡 Ayuda</h3>
+    <p>Para crear una solicitud necesitas que tanto el cliente como la mascota estén previamente registrados en el sistema.</p>
+    <div class="help-actions">
+        <a href="{% url 'mascotas:cliente_crear' %}" class="help-link">Registrar nuevo cliente →</a>
+        <a href="{% url 'mascotas:mascota_crear' %}" class="help-link">Registrar nueva mascota →</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.form-help {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+    max-width: 700px;
+}
+
+.form-help h3 {
+    color: #1E40AF;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.form-help p {
+    color: #1E3A8A;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.help-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.help-link {
+    color: #2563EB;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.help-link:hover {
+    color: #1E40AF;
+}
+</style>
+{% endblock %}

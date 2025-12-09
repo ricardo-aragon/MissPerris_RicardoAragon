@@ -1,0 +1,26 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Eliminar Empleado - Panel Admin{% endblock %}
+{% block page_title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="confirm-delete">
+    <div class="warning-icon">⚠️</div>
+    <h2>¿Estás seguro que deseas eliminar este empleado?</h2>
+    <div class="delete-info">
+        <p><strong>RUN:</strong> {{ empleado.run }}</p>
+        <p><strong>Nombre:</strong> {{ empleado.nombre_empleado }} {{ empleado.apellido_empledo }}</p>
+        <p><strong>Correo:</strong> {{ empleado.correo }}</p>
+        <p><strong>Ocupación:</strong> {{ empleado.ocupacion }}</p>
+    </div>
+    <p class="warning-text">Esta acción no se puede deshacer.</p>
+    
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'mascotas:empleados_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

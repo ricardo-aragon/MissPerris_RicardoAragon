@@ -1,0 +1,57 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}{{ accion }} Cliente - Panel Admin{% endblock %}
+{% block page_title %}{{ accion }} Cliente{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="post" class="admin-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.run.id_for_label }}">RUN:</label>
+            {{ form.run }}
+            {% if form.run.errors %}
+                <div class="error-message">{{ form.run.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.nombre_cleinte.id_for_label }}">Nombre:</label>
+            {{ form.nombre_cleinte }}
+            {% if form.nombre_cleinte.errors %}
+                <div class="error-message">{{ form.nombre_cleinte.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.apellido.id_for_label }}">Apellido:</label>
+            {{ form.apellido }}
+            {% if form.apellido.errors %}
+                <div class="error-message">{{ form.apellido.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.correo.id_for_label }}">Correo:</label>
+            {{ form.correo }}
+            {% if form.correo.errors %}
+                <div class="error-message">{{ form.correo.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.telefono.id_for_label }}">Teléfono:</label>
+            {{ form.telefono }}
+            {% if form.telefono.errors %}
+                <div class="error-message">{{ form.telefono.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'mascotas:clientes_lista' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

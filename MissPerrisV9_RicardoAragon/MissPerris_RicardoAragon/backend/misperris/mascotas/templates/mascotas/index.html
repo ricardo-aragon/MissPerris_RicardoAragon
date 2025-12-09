@@ -1,0 +1,50 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}Inicio - Mis Perris{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-4 mb-4 text-primary">Bienvenidos a Mis Perris</h1>
+            <p class="lead mb-4">ONG dedicada a la protección y rescate de mascotas</p>
+            <p class="text-muted mb-4">Ayudamos a encontrar hogares llenos de amor para nuestras mascotas rescatadas</p>
+
+            {% if user.autentication %}
+                <p>{{user.username}}, gracias por visitarnos</p>
+            {% else %}
+                <p>por favor inicie sesion aqui <a href="/login/">login</a></p>
+            {% endif %}
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary">🐕 Rescate</h5>
+                            <p class="card-text">Rescatamos mascotas abandonadas y les damos una segunda oportunidad</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary">❤️ Cuidado</h5>
+                            <p class="card-text">Brindamos cuidado médico y amor hasta encontrarles un hogar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary">🏠 Adopción</h5>
+                            <p class="card-text">Facilitamos el proceso de adopción responsable</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="/galeria/" class="btn btn-primary btn-lg mt-4">Ver Mascotas Disponibles</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

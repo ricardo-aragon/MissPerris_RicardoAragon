@@ -1,0 +1,79 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Solicitudes - Panel Admin{% endblock %}
+{% block page_title %}Gestión de Solicitudes{% endblock %}
+
+{% block content %}
+<div class="content-actions">
+    <a href="{% url 'mascotas:solicitud_crear' %}" class="btn btn-primary">
+        <span>➕</span> Nueva Solicitud
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>RUN Cliente</th>
+                <th>Mascota</th>
+                <th>Detalle</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for solicitud in solicitudes %}
+            <tr>
+                <td>{{ solicitud.id }}</td>
+                <td>{{ solicitud.fecha|date:"d/m/Y H:i" }}</td>
+                <td>{{ solicitud.name_cliente.nombre_cleinte }} {{ solicitud.name_cliente.apellido }}</td>
+                <td>{{ solicitud.name_cliente.run }}</td>
+                <td>{{ solicitud.nombre_mascota.nombre }}</td>
+                <td>{{ solicitud.detalle|truncatewords:15 }}</td>
+                <td class="actions-cell">
+                    <a href="{% url 'mascotas:solicitud_editar' solicitud.pk %}" class="btn-action btn-edit" title="Editar">✏️</a>
+                    <a href="{% url 'mascotas:solicitud_eliminar' solicitud.pk %}" class="btn-action btn-delete" title="Eliminar">🗑️</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="empty-state">No hay solicitudes registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="solicitudes-stats">
+    <div class="stats-info">
+        <h3>Estadísticas de Solicitudes</h3>
+        <p><strong>Total de solicitudes:</strong> {{ solicitudes|length }}</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.solicitudes-stats {
+    background: var(--bg-secondary);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-top: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.stats-info h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.stats-info p {
+    color: var(--text-secondary);
+    margin: 8px 0;
+}
+</style>
+{% endblock %}

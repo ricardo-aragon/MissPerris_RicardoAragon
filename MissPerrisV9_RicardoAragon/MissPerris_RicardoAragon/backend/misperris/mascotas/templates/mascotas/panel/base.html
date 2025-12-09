@@ -1,0 +1,107 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Panel de Administración{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{% static 'css/panel_stilos.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Panel Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{% url 'mascotas:panel_admin' %}" class="nav-item {% if request.resolver_match.url_name == 'panel_admin' %}active{% endif %}">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'mascotas:mascotas_lista' %}" class="nav-item {% if 'mascota' in request.resolver_match.url_name %}active{% endif %}">
+                    <span class="icon">🐾</span>
+                    <span>Mascotas</span>
+                </a>
+                <a href="{% url 'mascotas:clientes_lista' %}" class="nav-item {% if 'cliente' in request.resolver_match.url_name %}active{% endif %}">
+                    <span class="icon">👥</span>
+                    <span>Clientes</span>
+                </a>
+                <a href="{% url 'mascotas:empleados_lista' %}" class="nav-item {% if 'empleado' in request.resolver_match.url_name %}active{% endif %}">
+                    <span class="icon">👔</span>
+                    <span>Empleados</span>
+                </a>
+                <a href="{% url 'mascotas:solicitudes_lista' %}" class="nav-item {% if 'solicitud' in request.resolver_match.url_name %}active{% endif %}">
+                    <span class="icon">📝</span>
+                    <span>Solicitudes</span>
+                </a>
+                <a href="{% url 'mascotas:sugerencias_lista' %}" class="nav-item {% if 'sugerencia' in request.resolver_match.url_name %}active{% endif %}">
+                    <span class="icon">💬</span>
+                    <span>Sugerencias</span>
+                    <span class="badge" id="badge-sugerencias" style="display:none;"></span>
+                </a>
+                <hr>
+                <a href="{% url 'mascotas:index' %}" class="nav-item">
+                    <span class="icon">🏠</span>
+                    <span>Ir al sitio</span>
+                </a>
+                <a href="{% url 'mascotas:login' %}" class="nav-item logout">
+                    <span class="icon">🚪</span>
+                    <span>Cerrar sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>{% block page_title %}Panel de Administración{% endblock %}</h1>
+            </header>
+
+            {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                    <button class="close-alert" onclick="this.parentElement.remove()">×</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="content-body">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script>
+        fetch('http://localhost:8001/api/sugerencias/pendientes/')
+            .then(response => response.json())
+            .then(data => {
+                const pendientes = data.length || 0;
+                if (pendientes > 0) {
+                    const badge = document.getElementById('badge-sugerencias');
+                    badge.textContent = pendientes;
+                    badge.style.display = 'inline-block';
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    </script>
+
+    <style>
+        .nav-item .badge {
+            background: #ff4444;
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+    </style>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

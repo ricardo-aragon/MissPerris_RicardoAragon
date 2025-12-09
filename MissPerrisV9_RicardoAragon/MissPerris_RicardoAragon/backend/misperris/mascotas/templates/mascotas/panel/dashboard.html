@@ -1,0 +1,90 @@
+{% extends 'mascotas/panel/base.html' %}
+
+{% block title %}Dashboard - Panel Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-icon">🐾</div>
+        <div class="stat-info">
+            <h3>{{ total_mascotas }}</h3>
+            <p>Mascotas</p>
+        </div>
+        <a href="{% url 'mascotas:mascotas_lista' %}" class="stat-link">Ver todas →</a>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+            <h3>{{ total_clientes }}</h3>
+            <p>Clientes</p>
+        </div>
+        <a href="{% url 'mascotas:clientes_lista' %}" class="stat-link">Ver todos →</a>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">👔</div>
+        <div class="stat-info">
+            <h3>{{ total_empleados }}</h3>
+            <p>Empleados</p>
+        </div>
+        <a href="{% url 'mascotas:empleados_lista' %}" class="stat-link">Ver todos →</a>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+            <h3>{{ total_solicitudes }}</h3>
+            <p>Solicitudes</p>
+        </div>
+        <a href="{% url 'mascotas:solicitudes_lista' %}" class="stat-link">Ver todas →</a>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-info">
+            <h3 id="total-sugerencias">
+                <span style="font-size: 20px;">⏳</span>
+            </h3>
+            <p>Sugerencias</p>
+        </div>
+        <a href="{% url 'mascotas:sugerencias_lista' %}" class="stat-link">Ver todas →</a>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <h2>Acciones Rápidas</h2>
+    <div class="actions-grid">
+        <a href="{% url 'mascotas:mascota_crear' %}" class="action-btn">
+            <span class="icon">➕</span>
+            <span>Nueva Mascota</span>
+        </a>
+        <a href="{% url 'mascotas:cliente_crear' %}" class="action-btn">
+            <span class="icon">➕</span>
+            <span>Nuevo Cliente</span>
+        </a>
+        <a href="{% url 'mascotas:empleado_crear' %}" class="action-btn">
+            <span class="icon">➕</span>
+            <span>Nuevo Empleado</span>
+        </a>
+        <a href="{% url 'mascotas:solicitud_crear' %}" class="action-btn">
+            <span class="icon">➕</span>
+            <span>Nueva solicitud</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    fetch('http://localhost:8001/api/sugerencias/')
+        .then(response => response.json())
+        .then(data => {
+            const total = data.length || 0;
+            document.getElementById('total-sugerencias').textContent = total;
+        })
+        .catch(error => {
+            document.getElementById('total-sugerencias').innerHTML = '<span style="font-size:14px;">Error</span>';
+            console.error('Error:', error);
+        });
+</script>
+{% endblock %}
